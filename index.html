@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography Badge Field Guide</title>
+<meta name="claude:search" content="An interactive study companion for the Photography merit badge. Learners play with a live camera simulator for aperture, shutter speed and ISO, practise composition, angles and white balance, time a decisive moment, tour the parts of a camera, plan a photo story and take a quiz. Looks like a bold outdoor field guide with a golden-hour scene, orange and night-blue colour fields, checklists and lessons for each of the eight requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, for Scouts about 11 to 17 and their parents
+   IDEA a field guide clipped to a camera: every lesson is something you can turn a dial on
+   PICTURE a live golden-hour viewfinder: aperture blurs the pines, shutter streaks the runner, ISO adds grain
+   COLOUR AND TYPE white ground, golden-hour orange leads, night-sky blue supports, leaf green marks done; Archivo 900 + Archivo
+   LAYOUT viewfinder full width under the title, dials below it; then one band per requirement, lesson beside its toy; phone stacks title, picture, dials */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f121b);--ink:light-dark(#15171c,#eef0f6);--mut:light-dark(#555c6b,#a6adbd);--line:light-dark(#e2e4ea,#2a3041);--panel:light-dark(#f3f4f7,#181c28);--sun:#ff7a1a;--sunInk:light-dark(#b34a00,#ffab66);--night:light-dark(#1b2444,#0a0e1c);--leaf:light-dark(#23804a,#53c785);--bad:light-dark(#c2361b,#ff7a64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:.5em 0}
+a{color:var(--sunInk)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.alt{background:var(--panel)}
+.hero{background:var(--night);color:#f3f1ea;padding-top:clamp(24px,3vw,44px)}
+.hero .lede{color:#c9cbe0;max-width:62ch;font-size:17px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--sun);margin-bottom:10px}
+.vf{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/8;min-height:260px;max-height:560px;width:100%}
+.vf svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;background-size:180px}
+.hud{position:absolute;inset:0;pointer-events:none;color:#fff;font-weight:600;font-size:14px}
+.hud .tl{position:absolute;left:14px;top:12px;display:flex;gap:14px;flex-wrap:wrap;text-shadow:0 1px 3px #000}
+.hud .br{position:absolute;right:14px;bottom:12px;text-shadow:0 1px 3px #000}
+.hud .corner{position:absolute;width:26px;height:26px;border:2px solid #fff8;}
+.c1{left:10px;top:42px;border-right:0!important;border-bottom:0!important}.c2{right:10px;top:42px;border-left:0!important;border-bottom:0!important}.c3{left:10px;bottom:40px;border-right:0!important;border-top:0!important}.c4{right:10px;bottom:40px;border-left:0!important;border-top:0!important}
+.meter{display:flex;gap:2px;align-items:end}
+.meter i{display:block;width:4px;height:10px;background:#fff6}.meter i.z{height:16px;background:#fff}.meter i.on{background:var(--sun)}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:14px;margin-top:16px}
+.dial{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px}
+.dial label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.dial b{color:var(--sun);font-size:20px;white-space:nowrap}
+.dial small{display:block;color:#b8bbd4;font-size:13px;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--sun);height:32px;margin:4px 0 0}
+.read{background:#ffffff10;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;font-size:15px}
+.read p{margin:2px 0;display:flex;justify-content:space-between;gap:10px}
+.read p span:last-child{font-weight:600;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.hero .chip{background:#ffffff12;border-color:#ffffff33;color:#fff}
+.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a1000}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav.reqs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.reqs .in{max-width:1240px;margin:0 auto;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav.reqs a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+nav.reqs a.done{background:var(--leaf);border-color:var(--leaf);color:#fff}
+nav.reqs .prog{flex:none;margin-left:auto;font-weight:600;font-size:14px;color:var(--mut);padding-left:10px;white-space:nowrap}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.sec.one{grid-template-columns:minmax(0,1fr)}
+.req{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);color:#1a1000;font-weight:900;font-size:24px;display:grid;place-items:center}
+.ask{border-left:4px solid var(--sun);padding:6px 0 6px 14px;margin:14px 0;font-weight:600}
+.done-btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--leaf);background:transparent;color:var(--leaf);cursor:pointer;margin-top:10px}
+.done-btn[aria-pressed=true]{background:var(--leaf);color:#fff}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ul.tight{padding-left:1.1em;margin:.4em 0}ul.tight li{margin:.2em 0}
+.tip{background:color-mix(in srgb,var(--sun) 14%,var(--bg));border-radius:12px;padding:12px 14px;margin-top:12px}
+.tip b{color:var(--sunInk)}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/2;width:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fb{min-height:3em;margin-top:10px;font-weight:600}
+.fb.good{color:var(--leaf)}.fb.meh{color:var(--sunInk)}
+.sort{display:grid;gap:10px}
+.sort .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.sort .row .b{display:flex;gap:6px}
+.sort button,.qbtn{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.sort .row.ok{border-color:var(--leaf)}.sort .row.no{border-color:var(--bad)}
+.sort .why{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.parts button{font:inherit;font-weight:600;text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.parts button[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--bg))}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sun);color:#1a1000;font-size:13px;font-weight:900;display:grid;place-items:center}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+.pick input{width:22px;height:22px;accent-color:var(--leaf);flex:none;margin-top:2px}
+.pick small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.count{font-weight:600;color:var(--mut);margin:8px 0 12px}
+.count.met{color:var(--leaf)}
+.edit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.sl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-top:8px}
+.film{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.film div{flex:none;width:74px;border-radius:6px;background:var(--panel);border:1px solid var(--line);padding:6px;font-size:13px;text-align:center;font-weight:600}
+.film .bar{height:40px;background:linear-gradient(to top,var(--sun) var(--h),transparent var(--h));border-radius:4px;margin-bottom:4px}
+.shots{display:grid;gap:8px;margin-top:12px}
+.shot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.shot .t{font-size:13px;font-weight:600;color:#1a1000;background:var(--sun);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.shot button{font:inherit;border:0;background:none;color:var(--mut);cursor:pointer;min-height:36px;min-width:36px;font-size:18px}
+.addrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:10px}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--sun);color:#1a1000;cursor:pointer}
+.arc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.arc div{border-radius:8px;padding:8px;font-size:13px;font-weight:600;background:var(--panel);border:1px solid var(--line)}
+.arc div.has{background:color-mix(in srgb,var(--leaf) 18%,var(--bg));border-color:var(--leaf)}
+.careers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.careers .card p{font-size:15px;color:var(--mut)}
+.careers .card .prep{color:var(--ink)}
+.quiz{max-width:760px}
+.q{margin-bottom:18px}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q .opts button{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q .opts button.right{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 16%,var(--bg))}
+.q .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.q .ex{font-size:15px;color:var(--mut);margin-top:6px}
+.score{font-size:clamp(40px,6vw,64px);font-weight:900;color:var(--sunInk);line-height:1}
+footer{background:var(--night);color:#c9cbe0;font-size:15px}
+footer a{color:var(--sun)}
+.small{font-size:14px;color:var(--mut)}
+@media (max-width:900px){.dials{grid-template-columns:repeat(3,minmax(0,1fr))}.dials .read{grid-column:1/-1}.careers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.sec,.edit{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dials{grid-template-columns:minmax(0,1fr)}.grid2,.pick,.parts,.careers{grid-template-columns:minmax(0,1fr)}.vf{aspect-ratio:4/3}.arc{grid-template-columns:repeat(2,minmax(0,1fr))}.sort .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="badge">Photography merit badge · study companion</div>
+    <h1>Photography Field Guide</h1>
+   </div>
+   <p class="lede">Turn the dials and watch the photo change. Each section below covers a badge requirement, with something to try before you head out with a camera.</p>
+  </div>
+
+  <div class="vf" id="vf">
+   <svg class="scene" id="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-label="Simulated camera viewfinder showing a runner in front of pine trees"></svg>
+   <div class="grain" id="grain"></div>
+   <div class="hud">
+    <div class="tl"><span id="hudA">f/8</span><span id="hudS">1/500</span><span id="hudI">ISO 100</span><span class="meter" id="hudM"></span></div>
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <div class="br" id="hudScene">Bright sun</div>
+   </div>
+  </div>
+
+  <div class="chips" role="group" aria-label="Light in the scene">
+   <button class="chip" data-light="0" aria-pressed="true">Bright sun</button>
+   <button class="chip" data-light="1" aria-pressed="false">Open shade</button>
+   <button class="chip" data-light="2" aria-pressed="false">Campfire night</button>
+   <button class="chip" id="tripod" aria-pressed="false">Use a tripod</button>
+   <button class="chip" id="auto" aria-pressed="false">Fix my exposure</button>
+  </div>
+
+  <div class="dials">
+   <div class="dial"><label for="ap">Aperture <b id="apV">f/8</b></label><input type="range" id="ap" min="0" max="8" value="5"><small>Lens opening. Low number: more light, blurrier background.</small></div>
+   <div class="dial"><label for="sh">Shutter speed <b id="shV">1/500</b></label><input type="range" id="sh" min="0" max="12" value="3"><small>How long light hits the sensor. Fast freezes, slow blurs.</small></div>
+   <div class="dial"><label for="iso">ISO <b id="isoV">100</b></label><input type="range" id="iso" min="0" max="6" value="0"><small>Sensor sensitivity. Higher is brighter but grainier.</small></div>
+   <div class="read" aria-live="polite">
+    <p><span>Exposure</span><span id="rE"></span></p>
+    <p><span>Runner</span><span id="rM"></span></p>
+    <p><span>Background</span><span id="rD"></span></p>
+    <p><span>Grain</span><span id="rG"></span></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="reqs" aria-label="Requirements"><div class="in" id="nav"></div></nav>
+
+<main>
+<!-- 2 ELEMENTS -->
+<section class="band" id="req1"><div class="wrap">
+ <div class="req"><span class="num">1</span><h2>What makes a quality photo</h2></div>
+ <p class="ask">Explain how each of these affects a picture: light, exposure, depth of field, composition, angle of view, stop action and blur, and the decisive moment.</p>
+ <div class="sec">
+  <div>
+   <div class="grid2">
+    <div class="card"><h3>A · Light</h3><p>Light sets brightness, colour and mood. Morning and late afternoon light is warm and soft with long shadows. Midday sun is harsh and bluish. Clouds soften everything. Low light needs a slower shutter, a higher ISO or a steady support.</p></div>
+    <div class="card"><h3>B · Exposure</h3><p>Aperture, shutter speed and ISO work as a triangle. Each full step doubles or halves the light: f/5.6 lets in twice the light of f/8, and 1/125 is twice as long as 1/250. Try it in the viewfinder above.</p></div>
+    <div class="card"><h3>C · Depth of field</h3><p>How much is sharp from front to back. Wide aperture (f/2) gives a blurry background, called bokeh. Narrow aperture (f/22) keeps everything sharp. Getting closer to your subject also makes it shallower.</p></div>
+    <div class="card"><h3>D · Composition</h3><p>Rule of thirds, leading lines, frame in frame and layers of foreground, subject and background. Check for a pole growing out of someone's head before you shoot.</p></div>
+    <div class="card"><h3>E · Angle of view</h3><p>Shooting up makes a subject feel powerful. Shooting down makes it feel small. Eye level feels honest and close. Wide lenses take in more; telephoto lenses bring far things near; macro gets very close.</p></div>
+    <div class="card"><h3>F · Stop action and blur</h3><p>1/500 or faster freezes action; pro sports start around 1/1000. 1/30 or slower shows motion as blur. Below 1/60 handheld, brace yourself or use a tripod.</p></div>
+   </div>
+   <div class="card" style="margin-top:12px"><h3>G · Decisive moment</h3><p>The split second when everything in a scene comes together. Anticipate it: pre-focus where the action will happen, use a fast shutter and burst mode, or pull a frame from video.</p></div>
+   <button class="done-btn" data-req="1" aria-pressed="false">Mark requirement 1 done</button>
+  </div>
+  <div>
+   <div class="tabs" role="group" aria-label="Frame lab">
+    <button class="chip" data-tab="thirds" aria-pressed="true">Rule of thirds</button>
+    <button class="chip" data-tab="angle" aria-pressed="false">Angle</button>
+    <button class="chip" data-tab="light" aria-pressed="false">Light and colour</button>
+    <button class="chip" data-tab="moment" aria-pressed="false">Decisive moment</button>
+   </div>
+   <div class="stage"><svg id="lab" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-label="Practice frame"></svg></div>
+   <div id="labCtl"></div>
+   <p class="fb" id="labFb" aria-live="polite"></p>
+  </div>
+ </div>
+</div></section>
+
+<!-- 3 CAMERA -->
+<section class="band alt" id="req2"><div class="wrap sec">
+ <div>
+  <div class="req"><span class="num">2</span><h2>Inside the camera</h2></div>
+  <p class="ask">Explain the basic parts of a camera and how an exposure is made when you take a picture.</p>
+  <p>Every camera, from a phone to a drone, is a light-tight box with a lens on the front and a sensor inside. Press the shutter and this happens:</p>
+  <ol class="tight" id="steps">
+   <li>Light reflects off your subject and enters the <b>lens</b>, which bends it into focus.</li>
+   <li>The <b>aperture</b> opens to the size you chose.</li>
+   <li>The <b>shutter</b> opens for the time you chose, then closes.</li>
+   <li>The <b>sensor</b>'s millions of pixels, tiny light buckets, record how much light each received.</li>
+   <li>The <b>processor</b> turns that into a picture and saves it to the <b>memory card</b>.</li>
+  </ol>
+  <div class="tip"><b>Megapixels:</b> more pixels means bigger prints and more room to crop, but good light and sharp focus matter more than the megapixel count.</div>
+  <button class="done-btn" data-req="2" aria-pressed="false">Mark requirement 2 done</button>
+ </div>
+ <div>
+  <div class="stage" style="aspect-ratio:16/10;background:var(--panel)"><svg id="cam" viewBox="0 0 640 400" aria-label="Cut-away diagram of a digital camera"></svg></div>
+  <div class="chips"><button class="go" id="snap">Take a picture</button></div>
+  <div class="parts" id="parts"></div>
+  <p class="fb" id="partFb" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<!-- 4 TECHNIQUES -->
+<section class="band" id="req3"><div class="wrap sec">
+ <div>
+  <div class="req"><span class="num">3</span><h2>Try two techniques</h2></div>
+  <p class="ask">Do two of these, then share your work with your counselor.</p>
+  <p>Each one is a pair of photos of the same subject. The point is to compare them and explain what changed.</p>
+  <div class="tip"><b>Before you shoot:</b> walk all the way around your subject and look from at least five viewpoints. Move your feet, not just your zoom.</div>
+  <button class="done-btn" data-req="3" aria-pressed="false">Mark requirement 3 done</button>
+ </div>
+ <div>
+  <div class="count" id="c4">Pick 2</div>
+  <div class="pick" id="p4"></div>
+ </div>
+</div></section>
+
+<!-- 5 SUBJECTS -->
+<section class="band alt" id="req4"><div class="wrap sec">
+ <div>
+  <div class="req"><span class="num">4</span><h2>Photograph three subjects</h2></div>
+  <p class="ask">Take photos for three of these six subjects.</p>
+  <p>Whatever you choose, keep the composition tools from requirement 1 in mind, even in a close-up.</p>
+  <div class="tip"><b>For action shots:</b> know your exit. Your subject is moving and you are not, so plan how to get out of the way.</div>
+  <button class="done-btn" data-req="4" aria-pressed="false">Mark requirement 4 done</button>
+ </div>
+ <div>
+  <div class="count" id="c5">Pick 3</div>
+  <div class="pick" id="p5"></div>
+ </div>
+</div></section>
+
+<!-- 6 EDITING -->
+<section class="band" id="req5"><div class="wrap">
+ <div class="req"><span class="num">5</span><h2>Edit with software</h2></div>
+ <p class="ask">Using software, crop a photo, adjust its exposure or colour, and show one more way to improve its impact.</p>
+ <div class="edit">
+  <div>
+   <div class="stage"><svg id="ed" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-label="Photo being edited"></svg></div>
+   <div class="chips">
+    <button class="chip" data-crop="0" aria-pressed="true">Original</button>
+    <button class="chip" data-crop="1" aria-pressed="false">Crop to subject</button>
+    <button class="chip" data-crop="2" aria-pressed="false">Square crop</button>
+    <button class="chip" id="edReset">Reset</button>
+   </div>
+  </div>
+  <div>
+   <div class="sl">
+    <label for="eB">Exposure <span id="eBv">-1.2</span></label><input type="range" id="eB" min="-20" max="20" value="-12">
+    <label for="eW">Warmth <span id="eWv">-30</span></label><input type="range" id="eW" min="-60" max="60" value="-30">
+    <label for="eC">Contrast <span id="eCv">0</span></label><input type="range" id="eC" min="-40" max="60" value="0">
+    <label for="eV">Vignette <span id="eVv">0</span></label><input type="range" id="eV" min="0" max="100" value="0">
+   </div>
+   <p class="fb" id="edFb"></p>
+   <h3 style="margin-top:14px">Honest edit or not?</h3>
+   <p class="small">For a news or documentary photo:</p>
+   <div class="sort" id="ethics"></div>
+  </div>
+ </div>
+ <button class="done-btn" data-req="5" aria-pressed="false">Mark requirement 5 done</button>
+</div></section>
+
+<!-- 7 STORY -->
+<section class="band alt" id="req6"><div class="wrap sec">
+ <div>
+  <div class="req"><span class="num">6</span><h2>Tell a visual story</h2></div>
+  <p class="ask">Using new photos, document an event or a topic you care about: plan your shots, get your counselor's approval, then pick 8 to 12 images, put them in order and present them on a poster or in slides.</p>
+  <p>A strong story mixes four kinds of shot:</p>
+  <ul class="tight"><li><b>Wide:</b> opens the story and shows the setting.</li><li><b>Medium:</b> your subject doing something.</li><li><b>Close-up:</b> hands, faces, textures. This is where emotion lives.</li><li><b>Signature:</b> one strong image that sums it all up and closes the story.</li></ul>
+  <div class="tip"><b>Ask someone:</b> show your plan to your counselor, a parent or another Scout and ask what picture seems to be missing.</div>
+  <button class="done-btn" data-req="6" aria-pressed="false">Mark requirement 6 done</button>
+ </div>
+ <div class="card">
+  <label for="topic" style="font-weight:600">Story topic</label>
+  <input type="text" id="topic" style="width:100%;margin-top:6px" value="Our troop's spring campout">
+  <div class="arc" id="arc"></div>
+  <div class="shots" id="shots"></div>
+  <form class="addrow" id="addShot">
+   <select id="sType" aria-label="Shot type"><option>Wide</option><option>Medium</option><option>Close-up</option><option>Signature</option></select>
+   <input type="text" id="sText" placeholder="Describe the shot" aria-label="Shot description">
+   <button class="go" type="submit">Add</button>
+  </form>
+  <p class="count" id="c7"></p>
+  <div class="chips"><button class="chip" id="copyList">Copy shot list</button><button class="chip" id="clearList">Start over</button></div>
+  <p class="small" id="copyFb">Sample list shown. Edit it, it saves in this browser.</p>
+ </div>
+</div></section>
+
+<!-- 8 CAREERS -->
+<section class="band" id="req7"><div class="wrap">
+ <div class="req"><span class="num">7</span><h2>Photography careers</h2></div>
+ <p class="ask">Name three photography careers. Pick one and explain to your counselor how to prepare for it, what education and training it needs, and why it interests you.</p>
+ <p class="small">Tap up to three careers to build your list.</p>
+ <div class="careers" id="careers"></div>
+ <p class="count" id="c8"></p>
+ <button class="done-btn" data-req="7" aria-pressed="false">Mark requirement 7 done</button>
+</div></section>
+
+<!-- QUIZ -->
+<section class="band" id="quiz"><div class="wrap sec">
+ <div>
+  <h2>Ready for your counselor?</h2>
+  <p>Eleven questions on everything above. Answer, read why, and go back to any section you missed.</p>
+  <div class="score" id="score">0 / 11</div>
+  <p class="small" id="scoreNote">Answered 0 of 11</p>
+  <button class="chip" id="quizReset">Reset quiz</button>
+ </div>
+ <div class="quiz" id="qz"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>An unofficial study companion, based on the Photography merit badge <a href="https://www.scouting.org/skills/merit-badges/digital-resource-guides/photography/">digital resource guide</a>. Requirements are summarised here; always check the official wording and your work with your merit badge counselor.</p>
+ <p>Your checkmarks and shot list are saved only in this browser.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='photoGuide.v1';
+let S={done:{},p4:[],p5:[],c8:[],shots:null,topic:null,quiz:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const press=(group,btn)=>{group.forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))};
+
+/* ---------- NAV + PROGRESS ---------- */
+const names=['Quality photos','Camera parts','Techniques','Subjects','Editing','Photo story','Careers'];
+function drawNav(){
+ const n=Object.values(S.done).filter(Boolean).length;
+ $('#nav').innerHTML=names.map((t,i)=>`<a href="#req${i+1}" class="${S.done[i+1]?'done':''}">${S.done[i+1]?'✓':i+1} ${t}</a>`).join('')+`<a href="#quiz">Quiz</a><span class="prog">${n} of 7 done</span>`;
+ $$('.done-btn').forEach(b=>{const r=b.dataset.req,d=!!S.done[r];b.setAttribute('aria-pressed',d);b.textContent=d?`Requirement ${r} done ✓`:`Mark requirement ${r} done`});
+}
+$$('.done-btn').forEach(b=>b.addEventListener('click',()=>{S.done[b.dataset.req]=!S.done[b.dataset.req];save();drawNav()}));
+
+/* ---------- HERO SIMULATOR ---------- */
+const AP=[1.4,2,2.8,4,5.6,8,11,16,22];
+const SH=[4000,2000,1000,500,250,125,60,30,15,8,4,2,1];
+const ISO=[100,200,400,800,1600,3200,6400];
+const LIGHT=[{n:'Bright sun',need:0},{n:'Open shade',need:3},{n:'Campfire night',need:8}];
+let light=0,tripod=false;
+const shTxt=d=>d===1?'1 sec':'1/'+d;
+const noise=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")`;
+$('#grain').style.backgroundImage=noise;
+
+function pine(x,y,s,c1,c2){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="14" fill="#3b2a1e"/><path d="M0-90 L26-30 L12-32 L34 0 L-34 0 L-12-32 L-26-30Z" fill="${c1}"/><path d="M0-90 L26-30 L12-32 L34 0 L0 0Z" fill="${c2}"/></g>`}
+function buildScene(){
+ const night=light===2,shade=light===1;
+ const sky=night?['#0b1030','#2b2350']:shade?['#7fa3c4','#c9d8e2']:['#5fb4f0','#ffd9a0'];
+ let trees='';let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<18;i++){const x=i*48+r()*20-10,sc=.9+r()*.6;trees+=pine(x,265,sc,night?'#16243a':'#1f5a3c',night?'#0e1a2c':'#164a30')}
+ let stars='';if(night){for(let i=0;i<40;i++)stars+=`<circle cx="${r()*800}" cy="${r()*150}" r="${r()*1.4+.4}" fill="#fff" opacity="${.4+r()*.6}"/>`}
+ let flowers='';for(let i=0;i<26;i++){const x=i*32+r()*14,h=30+r()*40;flowers+=`<path d="M${x} 400 Q${x+6} ${400-h/2} ${x+2} ${400-h}" stroke="${night?'#1d3324':'#3f8a3a'}" stroke-width="5" fill="none"/><circle cx="${x+2}" cy="${400-h}" r="${6+r()*4}" fill="${night?'#5b3b2c':['#ffb703','#fb5607','#ffffff'][i%3]}"/>`}
+ const sun=night?`<circle cx="650" cy="70" r="26" fill="#f4f1de"/><circle cx="640" cy="64" r="6" fill="#d9d4bd"/>`:shade?'':`<circle cx="660" cy="110" r="46" fill="#fff2c4"/><circle cx="660" cy="110" r="70" fill="#fff2c4" opacity=".25"/>`;
+ const fire=night?`<g transform="translate(560 322)"><ellipse cx="0" cy="26" rx="140" ry="40" fill="#ff8a2b" opacity=".18"/><path d="M-22 18 L22 6 M-22 6 L22 18" stroke="#4a2c1a" stroke-width="8" stroke-linecap="round"/><path d="M0-40 C18-14 22 0 0 14 C-22 0-16-16 0-40Z" fill="#ff7a1a"/><path d="M0-18 C9-6 10 2 0 10 C-10 2-8-6 0-18Z" fill="#ffd166"/></g>`:'';
+ $('#scene').innerHTML=`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+<filter id="fB" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="gB" stdDeviation="0"/></filter>
+<filter id="fF" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur id="gF" stdDeviation="0"/></filter>
+<filter id="fR" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur id="gR" stdDeviation="0 0"/></filter>
+<filter id="fS" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur id="gS" stdDeviation="0"/></filter></defs>
+<g filter="url(#fS)">
+<rect width="800" height="400" fill="url(#sky)"/>${stars}${sun}
+<g filter="url(#fB)"><path d="M0 230 L120 150 L220 210 L330 120 L470 220 L560 160 L700 230 L800 180 L800 300 L0 300Z" fill="${night?'#1a1f3d':'#7d93b5'}"/>${trees}</g>
+<rect y="262" width="800" height="138" fill="${night?'#14201a':'#6aa84f'}"/><rect y="262" width="800" height="10" fill="${night?'#1a2a20':'#7dbb5f'}"/>
+${fire}
+<g filter="url(#fR)"><g transform="translate(330 250)">
+<ellipse cx="10" cy="92" rx="42" ry="7" fill="#000" opacity=".25"/>
+<path d="M-6 40 L-30 66 L-22 92" stroke="#23314f" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4 40 L30 60 L52 54" stroke="#2c3d63" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8 -8 L-26 14 L-10 30" stroke="#e39a6b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-14" y="-16" width="30" height="60" rx="12" fill="#ff7a1a" transform="rotate(14)"/>
+<path d="M6 -8 L30 6 L42 -14" stroke="#f0a77a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="10" cy="-34" r="17" fill="#f0a77a"/><path d="M-6-40 Q8-60 26-38 L22-44 Q10-50-2-44Z" fill="#3a2414"/>
+</g></g>
+<g filter="url(#fF)">${flowers}</g></g>`;
+}
+function drawSim(){
+ const a=+$('#ap').value,sh=+$('#sh').value,iso=+$('#iso').value;
+ const N=AP[a],d=SH[sh],I=ISO[iso],t=1/d;
+ const ev=Math.log2(t*500)+2*Math.log2(8/N)+Math.log2(I/100)-LIGHT[light].need;
+ const evc=Math.max(-4,Math.min(4,ev));
+ $('#scene').style.filter=`brightness(${Math.pow(2,evc*.55).toFixed(3)}) contrast(${ev>2.5?.8:ev<-2.5?1.15:1})`;
+ const g=$('#gB');if(!g)return;
+ const bg=Math.max(0,(16/N)-.7),run=Math.min(38,800*t),shake=!tripod&&t>1/60?Math.min(6,(t*60-1)*1.4+.8):0;
+ g.setAttribute('stdDeviation',bg.toFixed(2));$('#gF').setAttribute('stdDeviation',(bg*1.3).toFixed(2));
+ $('#gR').setAttribute('stdDeviation',`${run.toFixed(2)} 0`);$('#gS').setAttribute('stdDeviation',shake.toFixed(2));
+ $('#grain').style.opacity=(iso/6*.7).toFixed(2);
+ $('#apV').textContent=$('#hudA').textContent='f/'+N;$('#shV').textContent=$('#hudS').textContent=shTxt(d);$('#isoV').textContent=I;$('#hudI').textContent='ISO '+I;
+ $('#hudM').innerHTML=[-3,-2,-1,0,1,2,3].map(k=>`<i class="${k===0?'z ':''}${Math.round(evc)===k||(k===-3&&ev<-3)||(k===3&&ev>3)?'on':''}"></i>`).join('');
+ const e=Math.round(ev*10)/10;
+ $('#rE').textContent=Math.abs(ev)<.6?'Just right':ev>0?`+${e} stops, too bright`:`${e} stops, too dark`;
+ $('#rM').textContent=run<2.5?'Frozen sharp':run<10?'A little blur':'Streaky motion blur';
+ if(shake>0)$('#rM').textContent+=', camera shake';
+ $('#rD').textContent=N<=2.8?'Soft bokeh':N<=8?'Slightly soft':'Sharp, deep focus';
+ $('#rG').textContent=I<=200?'Clean':I<=800?'Fine':I<=1600?'Noticeable':'Heavy grain';
+ $('#hudScene').textContent=LIGHT[light].n;
+}
+$$('[data-light]').forEach(b=>b.addEventListener('click',()=>{light=+b.dataset.light;press($$('[data-light]'),b);buildScene();drawSim()}));
+$('#tripod').addEventListener('click',e=>{tripod=!tripod;e.currentTarget.setAttribute('aria-pressed',tripod);drawSim()});
+$('#auto').addEventListener('click',()=>{
+ /* keep the aperture, prefer a shutter fast enough to freeze, then the lowest ISO that works */
+ const N=AP[+$('#ap').value];let best=null;
+ SH.forEach((d,si)=>ISO.forEach((I,ii)=>{const ev=Math.log2(500/d)+2*Math.log2(8/N)+Math.log2(I/100)-LIGHT[light].need;
+  const sc=Math.abs(ev)*4+ii*.45+Math.max(0,si-3)*.6+Math.max(0,2-si)*.2;if(!best||sc<best.sc)best={sc,si,ii}}));
+ $('#sh').value=best.si;$('#iso').value=best.ii;
+ drawSim();
+});
+['#ap','#sh','#iso'].forEach(id=>$(id).addEventListener('input',drawSim));
+buildScene();drawSim();
+
+/* ---------- REQ 2 FRAME LAB ---------- */
+let tab='thirds',lab={x:1,h:1,ang:1,time:1,wb:5500,grid:true};
+function landscape(o){
+ const {hy,tx,tsc,sky,sun,shadow}=o;
+ return `<defs><linearGradient id="lsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#lsky)"/>${sun||''}
+<path d="M0 ${hy} Q150 ${hy-30} 300 ${hy-8} T600 ${hy-18} L600 400 L0 400Z" fill="#3e6b3a"/><rect y="${hy+10}" width="600" height="${400-hy}" fill="#4f8a43"/>
+<g transform="translate(${tx} ${hy+14}) scale(${tsc})">${shadow?`<ellipse cx="${shadow}" cy="4" rx="${Math.abs(shadow)+30}" ry="6" fill="#000" opacity=".25"/>`:''}<rect x="-5" y="-50" width="10" height="54" fill="#4a3020"/><circle cx="0" cy="-80" r="40" fill="#2d6a3a"/><circle cx="-18" cy="-66" r="26" fill="#25592f"/><circle cx="16" cy="-92" r="22" fill="#3b8447"/>
+<g transform="translate(42 0)"><rect x="-6" y="-34" width="12" height="22" rx="5" fill="#ff7a1a"/><rect x="-5" y="-14" width="4" height="16" fill="#23314f"/><rect x="1" y="-14" width="4" height="16" fill="#23314f"/><circle cx="0" cy="-42" r="7" fill="#f0a77a"/></g></g>`;
+}
+function gridLines(){return lab.grid?`<g stroke="#fff" stroke-width="1.5" opacity=".7"><line x1="200" y1="0" x2="200" y2="400"/><line x1="400" y1="0" x2="400" y2="400"/><line x1="0" y1="133.3" x2="600" y2="133.3"/><line x1="0" y1="266.7" x2="600" y2="266.7"/></g>`:''}
+let mom=null;
+function drawLab(){
+ if(mom&&tab!=='moment'){cancelAnimationFrame(mom.raf);mom=null}
+ const svg=$('#lab'),ctl=$('#labCtl'),fb=$('#labFb');fb.className='fb';
+ if(tab==='thirds'){
+  const xs=[200,300,400],hs=[133,200,267];
+  svg.innerHTML=landscape({hy:hs[lab.h],tx:xs[lab.x],tsc:1,sky:['#ff9a3c','#ffe0a3'],sun:`<circle cx="${lab.x===2?150:450}" cy="${hs[lab.h]-30}" r="34" fill="#fff4cc"/>`})+gridLines();
+  ctl.innerHTML=`<p class="small" style="margin:10px 0 0">Subject</p><div class="chips" style="margin-top:4px">${['Left third','Centre','Right third'].map((t,i)=>`<button class="chip" data-lx="${[0,1,2][i]===lab.x?'':''}${i}" aria-pressed="${lab.x===i}">${t}</button>`).join('')}</div>
+  <p class="small" style="margin:10px 0 0">Horizon</p><div class="chips" style="margin-top:4px">${['Top third','Middle','Bottom third'].map((t,i)=>`<button class="chip" data-lh="${i}" aria-pressed="${lab.h===i}">${t}</button>`).join('')}<button class="chip" data-grid aria-pressed="${lab.grid}">Show grid</button></div>`;
+  const off=lab.x!==1,hz=lab.h!==1;
+  fb.textContent=off&&hz?'Strong frame. The subject sits on a power point and the horizon is on a third line.':off?'Better. Now move the horizon off the middle so sky or land gets two thirds.':hz?'Good horizon. Now slide the subject off centre onto a third line.':'A bull’s-eye. Centre subject and centre horizon feel static.';
+  fb.classList.add(off&&hz?'good':'meh');
+ }else if(tab==='angle'){
+  const A=[{n:'Low angle',hy:330,sc:2.1,tx:300,f:'Shooting up: the subject feels powerful, heroic and larger than life. Sky makes a clean background.'},{n:'Eye level',hy:230,sc:1.3,tx:300,f:'Eye level: honest, equal and connected. Best for people, children and animals.'},{n:'High angle',hy:-40,sc:.8,tx:300,f:'Shooting down: the subject feels small or vulnerable. Great for crowds and showing the scene below.'}][lab.ang];
+  svg.innerHTML=landscape({hy:A.hy,tx:A.tx,tsc:A.sc,sky:['#5fb4f0','#cfe9ff']});
+  ctl.innerHTML=`<div class="chips">${['Low angle','Eye level','High angle'].map((t,i)=>`<button class="chip" data-ang="${i}" aria-pressed="${lab.ang===i}">${t}</button>`).join('')}</div>`;
+  fb.textContent=A.f;
+ }else if(tab==='light'){
+  const T=[{n:'Sunrise',sky:['#f6a06b','#ffe3b8'],sy:300,c:'#ffb36b',sh:-90,k:3500},{n:'Midday',sky:['#3d9be9','#bfe3ff'],sy:50,c:'#fffbe6',sh:6,k:5500},{n:'Golden hour',sky:['#ff8a3c','#ffd08a'],sy:240,c:'#ffd59a',sh:90,k:3800},{n:'Blue hour',sky:['#1e2a5c','#6c7fb8'],sy:420,c:'#ffffff',sh:0,k:9000}][lab.time];
+  const diff=Math.log2(lab.wb/T.k);
+  const tint=diff>0?`rgba(255,140,40,${Math.min(.45,diff*.35)})`:`rgba(60,120,255,${Math.min(.45,-diff*.35)})`;
+  svg.innerHTML=landscape({hy:250,tx:300,tsc:1.1,sky:T.sky,sun:`<circle cx="460" cy="${T.sy}" r="34" fill="${T.c}"/>`,shadow:T.sh})+`<rect width="600" height="400" fill="${tint}"/>`;
+  ctl.innerHTML=`<div class="chips">${['Sunrise','Midday','Golden hour','Blue hour'].map((t,i)=>`<button class="chip" data-time="${i}" aria-pressed="${lab.time===i}">${t}</button>`).join('')}</div>
+  <div class="sl"><label for="wb">White balance setting <span>${lab.wb}K</span></label><input type="range" id="wb" min="2800" max="9000" step="100" value="${lab.wb}"></div>`;
+  const ok=Math.abs(diff)<.15;
+  fb.textContent=`${T.n} light is about ${T.k}K. `+(ok?'White balance matches: colours look natural.':diff>0?'Your setting is higher than the light, so the photo turns orange.':'Your setting is lower than the light, so the photo turns blue.')+' Tungsten bulbs are about 2800K; sun and flash about 5500K.';
+  fb.classList.add(ok?'good':'meh');
+  $('#wb').addEventListener('input',e=>{lab.wb=+e.target.value;drawLab()});
+ }else{
+  ctl.innerHTML=`<div class="chips"><button class="go" id="shoot">Press shutter</button><button class="chip" id="burst" aria-pressed="${!!lab.burst}">Burst mode</button></div><div class="film" id="film"></div>`;
+  startMoment();
+  return;
+ }
+}
+function startMoment(){
+ const svg=$('#lab');
+ svg.innerHTML=`<rect width="600" height="400" fill="#7cc4f2"/><rect y="300" width="600" height="100" fill="#4f8a43"/><line x1="250" y1="190" x2="350" y2="190" stroke="#fff" stroke-width="4" stroke-dasharray="6 6" opacity=".7"/><text x="360" y="194" font-size="15" fill="#fff" font-weight="700" font-family="Archivo,sans-serif">peak</text><g id="kid"><ellipse id="kshad" cx="300" cy="304" rx="30" ry="6" fill="#000" opacity=".25"/><g id="kbody"><rect x="-12" y="-50" width="24" height="40" rx="10" fill="#ff7a1a"/><rect x="-10" y="-12" width="8" height="24" fill="#23314f"/><rect x="2" y="-12" width="8" height="24" fill="#23314f"/><circle cx="0" cy="-64" r="13" fill="#f0a77a"/><path d="M-12-50 L-26-76 M12-50 L26-76" stroke="#f0a77a" stroke-width="7" stroke-linecap="round"/></g></g><rect id="flash" width="600" height="400" fill="#fff" opacity="0"/>`;
+ const P=1.5,t0=performance.now();let shots=[];
+ const hAt=t=>{const p=((t-t0)/1000%P)/P;return p<.75?Math.sin(p/.75*Math.PI):0};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const loop=now=>{const h=hAt(now);$('#kbody')&&$('#kbody').setAttribute('transform',`translate(300 ${300-h*110})`);mom.raf=requestAnimationFrame(loop)};
+ mom={raf:requestAnimationFrame(loop)};
+ if(reduce){/* still playable: motion is the game itself */}
+ const fb=$('#labFb');fb.textContent='The jumper reaches the dashed line at the top of each jump. Press the shutter right then.';
+ $('#burst').addEventListener('click',e=>{lab.burst=!lab.burst;e.currentTarget.setAttribute('aria-pressed',lab.burst)});
+ $('#shoot').addEventListener('click',()=>{
+  const now=performance.now();const frames=lab.burst?[0,70,140,210,280].map(o=>hAt(now+o)):[hAt(now)];
+  const best=Math.max(...frames);shots.unshift(Math.round(best*100));shots=shots.slice(0,6);
+  const f=$('#flash');f.setAttribute('opacity','.6');setTimeout(()=>f.setAttribute('opacity','0'),90);
+  $('#film').innerHTML=shots.map(s=>`<div><div class="bar" style="--h:${s}%"></div>${s}%</div>`).join('');
+  const s=shots[0];fb.className='fb '+(s>=94?'good':'meh');
+  fb.textContent=s>=94?`Decisive moment! ${s}% of peak height.`+(lab.burst?' Burst mode helped: it kept the best of five frames.':''):s>=70?`Close: ${s}% of peak. Watch the rhythm and press a beat earlier.`:`Missed it: ${s}% of peak. Anticipate the jump, don’t react to it. Try burst mode.`;
+ });
+}
+$('#labCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lx!=null)lab.x=+b.dataset.lx;else if(b.dataset.lh!=null)lab.h=+b.dataset.lh;else if(b.hasAttribute('data-grid'))lab.grid=!lab.grid;else if(b.dataset.ang!=null)lab.ang=+b.dataset.ang;else if(b.dataset.time!=null){lab.time=+b.dataset.time}else return;drawLab()});
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;press($$('[data-tab]'),b);drawLab()}));
+drawLab();
+
+/* ---------- REQ 3 CAMERA ---------- */
+const PARTS=[
+ {n:'Lens',x:95,y:200,d:'Glass elements bend light into focus. Its focal length sets how wide or zoomed the view is: wide angle, normal (about 50mm) or telephoto.'},
+ {n:'Aperture',x:165,y:200,d:'Blades inside the lens make an opening, like the iris of your eye. Measured in f-stops; f/2.8 is wide open, f/16 is small.'},
+ {n:'Shutter',x:300,y:200,d:'A curtain that opens for a set time, from 1/4000 of a second to several seconds, then closes.'},
+ {n:'Sensor',x:350,y:200,d:'Millions of pixels that turn light into data. Its sensitivity is your ISO setting. Never touch it to clean it.'},
+ {n:'Processor',x:450,y:140,d:'The camera’s computer. It applies white balance and other settings and builds the image file.'},
+ {n:'Memory card',x:470,y:290,d:'Stores your photos as files you can view, copy to a computer, share or print.'},
+ {n:'Viewfinder and screen',x:540,y:200,d:'Where you frame the shot and review it. Phones use the screen for both.'},
+ {n:'Battery',x:390,y:310,d:'Powers the sensor, screen and computer. Carry spares, keep them out of heat.'}
+];
+let part=-1,anim=0;
+function drawCam(){
+ const sel=i=>i===part;
+ $('#cam').innerHTML=`<defs><linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+<rect x="40" y="110" width="170" height="180" rx="20" fill="#2a2f3b"/><rect x="230" y="70" width="370" height="260" rx="26" fill="#3a4152"/><rect x="230" y="70" width="370" height="40" rx="20" fill="#4a5266"/>
+${[70,110,150].map((x,i)=>`<ellipse cx="${x}" cy="200" rx="${12-i*2}" ry="${70-i*8}" fill="#8fd3ff" opacity=".55" stroke="#cfefff"/>`).join('')}
+<g opacity="${anim>=2?1:.85}"><rect x="160" y="130" width="10" height="${anim>=2?40:56}" fill="#111"/><rect x="160" y="${anim>=2?230:214}" width="10" height="${anim>=2?40:56}" fill="#111"/></g>
+<rect x="292" y="${anim>=3?110:150}" width="10" height="${anim>=3?40:100}" fill="#c9ced8"/>
+<rect x="340" y="140" width="18" height="120" fill="#2b6fd6"/>${Array.from({length:10},(_,i)=>`<line x1="340" x2="358" y1="${146+i*12}" y2="${146+i*12}" stroke="#9cc3ff" stroke-width="1"/>`).join('')}
+<rect x="410" y="115" width="80" height="50" rx="6" fill="#20242e" stroke="${anim>=4?'#ff7a1a':'#5a6378'}" stroke-width="3"/>
+<rect x="440" y="270" width="60" height="40" rx="4" fill="#1f6f45"/><rect x="360" y="290" width="60" height="28" rx="4" fill="#d0a040"/>
+<rect x="560" y="120" width="26" height="160" rx="6" fill="#111a2c"/>
+${anim>=1?`<path d="M0 150 L360 190 M0 250 L360 210 M0 200 L360 200" stroke="url(#ray)" stroke-width="5" opacity="${anim>=3?.95:.6}" fill="none"/>`:''}
+${PARTS.map((p,i)=>`<g style="cursor:pointer" data-p="${i}"><circle cx="${p.x}" cy="${p.y}" r="15" fill="${sel(i)?'#fff':'#ff7a1a'}" stroke="#1a1000" stroke-width="2"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#1a1000" font-family="Archivo,sans-serif">${i+1}</text></g>`).join('')}`;
+ $('#parts').innerHTML=PARTS.map((p,i)=>`<button data-p="${i}" aria-pressed="${sel(i)}"><span class="dot">${i+1}</span>${p.n}</button>`).join('');
+ $('#partFb').textContent=part>=0?`${PARTS[part].n}: ${PARTS[part].d}`:'Tap a number or a part name to learn what it does.';
+ $$('#steps li').forEach((li,i)=>li.style.fontWeight=anim&&i===anim-1?'700':'400');
+}
+const pick=e=>{const g=e.target.closest('[data-p]');if(g){part=+g.dataset.p;drawCam()}};
+$('#cam').addEventListener('click',pick);$('#parts').addEventListener('click',pick);
+$('#snap').addEventListener('click',()=>{anim=0;const step=()=>{anim++;drawCam();if(anim<5)setTimeout(step,650);else setTimeout(()=>{anim=0;drawCam()},1200)};step()});
+drawCam();
+
+/* ---------- REQ 4 / 5 PICKS ---------- */
+const P4=[['Two angles','One subject, two very different angles, like eye level and very low. Notice how the feeling changes.'],['Two light sources','Same subject in natural light, then lamp or flashlight light. Try the lamp at 45 degrees to the side.'],['Two depths of field','Once at f/2.8 or portrait mode with a blurry background, once at f/16 with everything sharp.'],['Two compositions','Rule of thirds, then leading lines, framing or symmetry. Compare with a centred version too.']];
+const P5=[['Close-up of a person','Fill the frame with a face. Soft window light, tap the eyes to focus, and try portrait mode to blur the background.'],['Two or three people interacting','Real moments, not stiff poses. Shoot at their eye level and check the background.'],['Action shot','Hold the shutter button for burst mode and pick the sharpest frame, or use Live Photo. Bright light helps freeze motion. Know your exit.'],['Animal','Be patient and quiet, tap to focus on the eyes, use burst mode, and turn the flash off.'],['Nature','Early or late light, with foreground rocks or flowers for depth and scale.'],['A person: candid, posed or camera aware','Candid feels real, posed gives control, camera aware feels playful. For candids, step back and zoom.']];
+function drawPick(id,list,key,need){
+ $(id).innerHTML=list.map((p,i)=>`<label><input type="checkbox" data-k="${key}" data-i="${i}" ${S[key].includes(i)?'checked':''}><span><b>${p[0]}</b><small>${p[1]}</small></span></label>`).join('');
+ const n=S[key].length,c=$(id==='#p4'?'#c4':'#c5');
+ c.textContent=n>=need?`${n} chosen. That covers it.`:`Pick ${need}: ${n} chosen`;c.className='count'+(n>=need?' met':'');
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;const k=t.dataset.k,i=+t.dataset.i;S[k]=t.checked?[...new Set([...S[k],i])]:S[k].filter(x=>x!==i);save();k==='p4'?drawPick('#p4',P4,'p4',2):drawPick('#p5',P5,'p5',3)});
+drawPick('#p4',P4,'p4',2);drawPick('#p5',P5,'p5',3);
+
+/* ---------- REQ 6 EDITOR ---------- */
+let crop=0;
+const CROPS=['0 0 600 400','150 90 300 200','140 40 320 320'];
+function drawEd(){
+ const B=+$('#eB').value/10,W=+$('#eW').value,C=+$('#eC').value,V=+$('#eV').value;
+ $('#eBv').textContent=(B>0?'+':'')+B.toFixed(1);$('#eWv').textContent=W;$('#eCv').textContent=C;$('#eVv').textContent=V;
+ const svg=$('#ed');svg.setAttribute('viewBox',CROPS[crop]);
+ svg.innerHTML=`<defs><radialGradient id="vg"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${V/110}"/></radialGradient></defs>
+<g style="filter:brightness(${Math.pow(2,B*.6).toFixed(3)}) contrast(${1+C/100})">
+<rect width="600" height="400" fill="#f2b880"/><rect y="250" width="600" height="150" fill="#6b4a2e"/>
+<rect x="20" y="40" width="60" height="200" fill="#8a6a4a"/><rect x="510" y="30" width="70" height="230" fill="#7a5a3a"/><circle cx="545" cy="60" r="14" fill="#ddd"/>
+<g transform="translate(300 255)"><ellipse cx="0" cy="18" rx="80" ry="10" fill="#000" opacity=".2"/><rect x="-60" y="-10" width="120" height="26" rx="6" fill="#3b2a1e"/>
+<path d="M-30-10 C-20-60 20-60 30-10Z" fill="#ff7a1a"/><path d="M-10-10 C-6-36 6-36 10-10Z" fill="#ffd166"/></g>
+<g transform="translate(230 240)"><rect x="-16" y="-60" width="32" height="56" rx="12" fill="#2b6fd6"/><circle cx="0" cy="-76" r="16" fill="#f0a77a"/></g>
+<g transform="translate(372 240)"><rect x="-16" y="-60" width="32" height="56" rx="12" fill="#23804a"/><circle cx="0" cy="-76" r="16" fill="#c98a5f"/></g></g>
+<rect width="600" height="400" fill="${W>0?`rgba(255,150,40,${W/200})`:`rgba(40,110,255,${-W/200})`}"/>
+<rect x="${CROPS[crop].split(' ')[0]}" y="${CROPS[crop].split(' ')[1]}" width="${CROPS[crop].split(' ')[2]}" height="${CROPS[crop].split(' ')[3]}" fill="url(#vg)"/>`;
+ const fixes=[crop>0,Math.abs(B)<=.4,Math.abs(W)<=15,C>0||V>0];
+ const n=fixes.filter(Boolean).length;
+ $('#edFb').textContent=n===4?'Nice: cropped, exposure and colour fixed, plus a finishing touch. That is all three parts of requirement 6.':['Crop out the clutter','Fix the dark exposure','Remove the blue cast with warmth','Add contrast or a vignette for impact'].filter((_,i)=>!fixes[i]).join(' · ');
+ $('#edFb').className='fb '+(n===4?'good':'meh');
+}
+['#eB','#eW','#eC','#eV'].forEach(id=>$(id).addEventListener('input',drawEd));
+$$('[data-crop]').forEach(b=>b.addEventListener('click',()=>{crop=+b.dataset.crop;press($$('[data-crop]'),b);drawEd()}));
+$('#edReset').addEventListener('click',()=>{$('#eB').value=-12;$('#eW').value=-30;$('#eC').value=0;$('#eV').value=0;crop=0;press($$('[data-crop]'),$('[data-crop="0"]'));drawEd()});
+drawEd();
+const ETH=[['Cropping out empty sky',1,'Cropping refines what the viewer sees without changing what happened.'],['Fixing a green tint from office lights',1,'Restoring natural colour is an accepted correction.'],['Removing a person who was standing there',0,'That changes the truth of the scene. It becomes digital art and must be labelled as such.'],['Cropping out a protester to change the story',0,'In news photos, cropping that changes how the story is told is not acceptable.'],['Brightening a photo taken in dim light',1,'Correcting exposure is an ethical enhancement.']];
+function drawEth(){$('#ethics').innerHTML=ETH.map((s,i)=>{const a=S.quiz['e'+i];return `<div class="row ${a==null?'':a===s[1]?'ok':'no'}"><span>${s[0]}</span><span class="b"><button data-e="${i}" data-v="1">OK</button><button data-e="${i}" data-v="0">Not OK</button></span>${a==null?'':`<span class="why">${a===s[1]?'Right. ':'Not quite. '}${s[2]}</span>`}</div>`}).join('')}
+$('#ethics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.quiz['e'+b.dataset.e]=+b.dataset.v;save();drawEth()});
+drawEth();
+
+/* ---------- REQ 7 STORY ---------- */
+const SAMPLE=[['Wide','Campsite at dawn with tents in the trees'],['Medium','Patrol setting up the dining fly'],['Close-up','Hands tying a taut-line hitch'],['Medium','Cooks stirring breakfast over the stove'],['Close-up','Steam rising off a cup of cocoa'],['Wide','Hikers on the ridge trail'],['Medium','Scouts filtering water at the creek'],['Close-up','Muddy boots lined up by the tent'],['Signature','Everyone laughing around the evening campfire']];
+if(!S.shots)S.shots=SAMPLE.map(x=>x.slice());
+if(S.topic!=null)$('#topic').value=S.topic;
+$('#topic').addEventListener('input',e=>{S.topic=e.target.value;save()});
+function drawShots(){
+ $('#shots').innerHTML=S.shots.map((s,i)=>`<div class="shot"><span class="t">${esc(s[0])}</span><span>${i+1}. ${esc(s[1])}</span><button data-del="${i}" aria-label="Remove shot ${i+1}">×</button></div>`).join('')||'<p class="small">No shots yet. Add your opening wide shot first.</p>';
+ const types=['Wide','Medium','Close-up','Signature'];
+ $('#arc').innerHTML=types.map(t=>{const n=S.shots.filter(s=>s[0]===t).length;return `<div class="${n?'has':''}">${t}<br>${n} shot${n===1?'':'s'}</div>`}).join('');
+ const n=S.shots.length,c=$('#c7');
+ c.textContent=n<8?`${n} shots planned. Plan at least 8; shoot extra so you can choose the best.`:n<=12?`${n} shots. Inside the 8 to 12 range.`:`${n} shots planned. Great for shooting; trim to your best 12 for the final story.`;
+ c.className='count'+(n>=8&&n<=12?' met':'');
+}
+$('#shots').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.shots.splice(+b.dataset.del,1);save();drawShots()});
+$('#addShot').addEventListener('submit',e=>{e.preventDefault();const t=$('#sText').value.trim();if(!t){$('#sText').focus();return}S.shots.push([$('#sType').value,t]);$('#sText').value='';save();drawShots()});
+$('#clearList').addEventListener('click',()=>{S.shots=[];save();drawShots();$('#copyFb').textContent='List cleared.'});
+$('#copyList').addEventListener('click',async()=>{const txt=`Photo story: ${$('#topic').value}\n`+S.shots.map((s,i)=>`${i+1}. [${s[0]}] ${s[1]}`).join('\n');try{await navigator.clipboard.writeText(txt);$('#copyFb').textContent='Copied. Paste it into a message to your counselor.'}catch(e){$('#copyFb').textContent='Copy is blocked here. Select the list and copy it by hand.'}});
+drawShots();
+
+/* ---------- REQ 8 CAREERS ---------- */
+const CAR=[
+ ['Photojournalist','Tells news stories for papers, sites and agencies. Ethics and speed matter.','Prepare: school paper or yearbook, journalism or communications degree, a strong portfolio.'],
+ ['Wedding and event','Captures once-in-a-lifetime moments for families and businesses.','Prepare: assist a working photographer, master flash and fast posing, learn business basics.'],
+ ['Portrait studio','School, family, headshots and team photos with controlled lighting.','Prepare: studio lighting practice, photography courses or a certificate, customer skills.'],
+ ['Commercial and product','Images that sell products in ads, catalogues and online stores.','Prepare: art or photography degree, lighting and retouching skills, work with designers.'],
+ ['Sports','Freezes peak action for teams, leagues and media.','Prepare: shoot local games, learn fast autofocus and long lenses, build press contacts.'],
+ ['Wildlife and nature','Documents animals and landscapes for magazines, parks and science.','Prepare: biology or environmental study, field skills, patience, telephoto and macro work.'],
+ ['Drone and aerial','Real estate, mapping, film and inspection from the air.','Prepare: in the US, commercial drone pilots need an FAA Part 107 certificate; learn flight safety and editing.'],
+ ['Scientific and forensic','Records evidence, medical images and lab work precisely.','Prepare: science courses plus photography; forensic work often needs criminal justice training.'],
+ ['Content creator','Builds an audience with photos and video for brands and social media.','Prepare: consistent personal projects, editing, writing, and marketing know-how.']
+];
+function drawCar(){
+ $('#careers').innerHTML=CAR.map((c,i)=>`<button class="card" data-c="${i}" style="text-align:left;font:inherit;color:inherit;cursor:pointer;${S.c8.includes(i)?'border-color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)':''}" aria-pressed="${S.c8.includes(i)}"><h3>${S.c8.includes(i)?'✓ ':''}${c[0]}</h3><p>${c[1]}</p><p class="prep">${c[2]}</p></button>`).join('');
+ const n=S.c8.length,c=$('#c8');c.textContent=n>=3?'Three careers chosen. Now pick one to explain in depth: how to prepare, the training it needs and why it interests you.':`${n} of 3 chosen`;c.className='count'+(n>=3?' met':'');
+}
+$('#careers').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;S.c8=S.c8.includes(i)?S.c8.filter(x=>x!==i):S.c8.length<3?[...S.c8,i]:S.c8;save();drawCar()});
+drawCar();
+
+/* ---------- QUIZ ---------- */
+const Q=[
+ ['Moving from f/8 to f/2.8 does what?',['Less light, deeper focus','More light, blurrier background','Nothing to brightness','Adds grain'],1,'A lower f-number is a bigger opening: more light and shallower depth of field.'],
+ ['Which shutter speed is the best start for freezing a soccer kick?',['1/30','1/125','1/1000','1 second'],2,'Fast sports start around 1/1000. When in doubt, go faster.'],
+ ['What is the trade-off of a high ISO like 3200?',['Motion blur','Digital grain or noise','Shallower focus','Warmer colour'],1,'Higher ISO brightens the picture but adds noise.'],
+ ['f/5.6 lets in how much light compared with f/8?',['Half','The same','Twice as much','Four times'],2,'Each full f-stop doubles or halves the light.'],
+ ['Golden hour light is usually…',['Harsh and blue','Warm and soft with long shadows','Green','Flat and grey'],1,'Early morning and late afternoon light is warm, low and soft.'],
+ ['Tungsten light bulbs are about how many Kelvin?',['2800K','5500K','7500K','10000K'],0,'Tungsten is about 2800K; daylight and flash are about 5500K.'],
+ ['Where should the horizon go using the rule of thirds?',['Dead centre','On a third line','At the very top edge','It does not matter'],1,'Putting it on a third line gives sky or land two thirds of the frame.'],
+ ['A low angle, shooting up, tends to make a subject feel…',['Small and weak','Powerful or heroic','Hidden','Blurry'],1,'Low angles make subjects look larger than life.'],
+ ['Which edit is NOT acceptable in a news photo?',['Cropping empty space','Correcting colour','Removing a person from the scene','Brightening exposure'],2,'Removing people changes the truth. It must be labelled as digital art.'],
+ ['Best way to catch a decisive moment?',['Wait and react','Anticipate, pre-focus and use burst mode','Use a slow shutter','Zoom in digitally'],1,'Great photographers anticipate the moment rather than react to it.'],
+ ['How many images go in the final visual story?',['3 to 5','8 to 12','20 to 30','Exactly 10'],1,'Requirement 6 asks for 8 to 12 images, in order.']
+];
+function drawQuiz(){
+ let right=0,ans=0;
+ $('#qz').innerHTML=Q.map((q,i)=>{const a=S.quiz['q'+i];if(a!=null){ans++;if(a===q[2])right++}
+  return `<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a==null?'':j===q[2]?'right':j===a?'wrong':''}" ${a!=null?'aria-disabled="true"':''}>${o}</button>`).join('')}</div>${a!=null?`<p class="ex">${a===q[2]?'Correct. ':'Not quite. '}${q[3]}</p>`:''}</div>`}).join('');
+ $('#score').textContent=`${right} / ${Q.length}`;$('#scoreNote').textContent=ans===Q.length?(right>=10?'Excellent. You are ready to talk it through with your counselor.':'Review the ones you missed, then try again.'):`Answered ${ans} of ${Q.length}`;
+}
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||S.quiz['q'+b.dataset.q]!=null)return;S.quiz['q'+b.dataset.q]=+b.dataset.o;save();drawQuiz()});
+$('#quizReset').addEventListener('click',()=>{Q.forEach((_,i)=>delete S.quiz['q'+i]);save();drawQuiz()});
+drawQuiz();
+drawNav();
+}
+</script>
+</body>
+</html>
