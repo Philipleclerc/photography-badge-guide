@@ -382,9 +382,9 @@ footer a{color:var(--sun)}
   </div>
   <div>
    <h3>Choose your event</h3>
-   <p class="small" style="color:#b8bbd4;margin-top:4px">Shoot it, then edit it into a 3 to 4 minute slideshow with music, a title and captions.</p>
+   <p class="small" style="color:#b8bbd4;margin-top:4px">Edit it into a 3 to 4 minute slideshow with music, a title and captions.</p>
    <div class="evs" id="evs"></div>
-   <div class="tip"><b>Plan it first:</b> write a shot list before the event. Expect to take 150 or more photos to end up with about 50. Get all five kinds of shots, many times over.</div>
+   <div class="tip" id="evTip"></div>
   </div>
  </div>
 
@@ -733,12 +733,13 @@ drawQuiz();
 /* ---------- EARN IT ---------- */
 {
 S.earn=Object.assign({ev:0,core:[],ch:[]},S.earn||{});
+const PLAN='<b>Plan it first:</b> write a shot list before the event. Expect to take 150 or more photos to end up with about 50. Get all five kinds of shots, many times over.';
 const EV=[
- {n:'Vanguard Court of Honor video',d:'Awards, families and the moments that mark a year.',title:'Court of Honor',sub:'Spring 2026',sky:['#2b3560','#4b5a8f'],floor:'#6b4a2e',prop:'#d9a441',
+ {n:'Vanguard Court of Honor video',d:'Use your photos plus ones from families and leaders. This one shows off your editing.',tip:'<b>Collect first:</b> a week before, ask families and leaders to send their best photos from the year. Mix them with your own. Other people\'s photos are welcome here; credit them in the closing slide. Your job is the edit: pick the strongest, build the story, cut on the beat, write the captions and match the colour across different cameras.',title:'Court of Honor',sub:'Spring 2026',sky:['#2b3560','#4b5a8f'],floor:'#6b4a2e',prop:'#d9a441',
   caps:['Court of Honor · Spring 2026','The hall fills up before the ceremony','Caleb steps up for his award','A new rank pin, fastened by Dad','His mom could not stop smiling','The whole troop, one last photo']},
- {n:'Church event recap',d:'A picnic, VBS or work day, told start to finish.',title:'Church Picnic',sub:'June 2026',sky:['#7cc4f2','#cfeaff'],floor:'#4f8a43',prop:'#c0392b',
+ {n:'Church event recap',d:'A picnic, VBS or work day, told start to finish.',tip:PLAN,title:'Church Picnic',sub:'June 2026',sky:['#7cc4f2','#cfeaff'],floor:'#4f8a43',prop:'#c0392b',
   caps:['Church Picnic · June 2026','Tables go up under the oaks','Mr. Hayes runs the grill','Burgers, served one plate at a time','Laughs during the sack race','Folding chairs at sunset']},
- {n:'Community event documentation',d:'A cleanup, parade or service day in your town.',title:'Main Street Cleanup',sub:'Service day',sky:['#9fd0e8','#e6f4fa'],floor:'#8a8f98',prop:'#2b8a3e',
+ {n:'Community event documentation',d:'A cleanup, parade or service day in your town.',tip:PLAN,title:'Main Street Cleanup',sub:'Service day',sky:['#9fd0e8','#e6f4fa'],floor:'#8a8f98',prop:'#2b8a3e',
   caps:['Main Street Cleanup · Service day','Volunteers gather at the park','Ella takes the north block','Gloves, grabbers, one bag at a time','A high five for the full bag','Forty bags, one clean street']}
 ];
 const KINDS=['Title','Wide','Person','Close-up','Reaction','The end'];
@@ -757,13 +758,14 @@ function drawSS(){
  const e=EV[S.earn.ev];
  $('#ss').innerHTML=frame(e,slide);$('#ssCap').textContent=slide?e.caps[slide]:'';
  $('#ssTl').innerHTML=KINDS.map((k,i)=>`<button data-sl="${i}" aria-pressed="${i===slide}">${k}</button>`).join('');
+ $('#evTip').innerHTML=e.tip;
  $('#evs').innerHTML=EV.map((v,i)=>`<button data-ev="${i}" aria-pressed="${i===S.earn.ev}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
 }
 const stop=()=>{clearInterval(timer);timer=null;$('#ssPlay').textContent='Play preview'};
 $('#ssTl').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;stop();slide=+b.dataset.sl;drawSS()});
 $('#evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;S.earn.ev=+b.dataset.ev;save();slide=0;drawSS()});
 $('#ssPlay').addEventListener('click',()=>{if(timer){stop();return}$('#ssPlay').textContent='Pause';timer=setInterval(()=>{slide=(slide+1)%KINDS.length;drawSS()},1800)});
-const CORE=[['See it','Show five of the composition rules with your own photos. Tell what each one does.'],['Light it','Show the three light moves on your phone or camera: exposure, blurry background, steady or burst. One photo for each.'],['Tell it','Shoot your event and edit a 3 to 4 minute slideshow with music, a title and captions in CapCut or Instagram Edits.'],['Show it','Pick your best 10 photos and bring them on your phone or camera to your final review. Tell your leader why each one works.']];
+const CORE=[['See it','Show five of the composition rules with your own photos. Tell what each one does.'],['Light it','Show the three light moves on your phone or camera: exposure, blurry background, steady or burst. One photo for each.'],['Tell it','Shoot your event and edit a 3 to 4 minute slideshow with music, a title and captions in CapCut or Instagram Edits. For a Court of Honor video, you can use other people\'s photos too.'],['Show it','Pick your best 10 photos and bring them on your phone or camera to your final review. Tell your leader why each one works.']];
 const CH=[['Patrol portraits','Use a timer and photograph your whole patrol in uniform, you included.'],['Flag ceremony','Photograph the opening flag ceremony at a Vanguard meeting.'],['Teach a skill','Use photos to show a new boy how to tie a knot or fold the flag.'],['Campout story','Cover a Vanguard campout or service project from start to finish.'],['Court of Honor','Help edit the Court of Honor slideshow with a leader.'],['Men who serve','Photograph the men who serve at church: greeters, setup crew, cooks. Show their hands at work.'],['Second event','Cover another church picnic, VBS or work day and share your best 20 photos with the church.'],['Help a ministry','Ask a ministry leader what photos they need for slides or the website, and deliver five.']];
 function drawEarn(){
  $('#core').innerHTML=CORE.map((c,i)=>`<label><input type="checkbox" data-earn="core" data-i="${i}" ${S.earn.core.includes(i)?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
