@@ -128,6 +128,33 @@ input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:8px 
 footer{background:var(--night);color:#c9cbe0;font-size:15px}
 footer a{color:var(--sun)}
 .small{font-size:14px;color:var(--mut)}
+.earn{background:var(--night);color:#eef0f6}
+.earn .ask{color:#fff}
+.earn .lede2{color:#c9cbe0;max-width:66ch}
+.earn h3{color:#fff}
+.show{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+.screen{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;width:100%;box-shadow:0 0 0 8px #ffffff14}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:600;font-size:clamp(14px,1.8vw,18px)}
+.tl2{display:flex;gap:4px;margin-top:12px}
+.tl2 button{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:600;min-height:44px;border-radius:6px;border:1px solid #ffffff2a;background:#ffffff10;color:#c9cbe0;cursor:pointer;padding:4px}
+.tl2 button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a1000}
+.evs{display:grid;gap:8px}
+.evs button{font:inherit;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff0c;color:#fff;cursor:pointer}
+.evs button small{display:block;color:#b8bbd4;font-size:14px;font-weight:400}
+.evs button[aria-pressed=true]{border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun);background:#ff7a1a1a}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.steps5 div{background:#ffffff0c;border:1px solid #ffffff22;border-radius:10px;padding:10px;font-size:14px;color:#c9cbe0}
+.steps5 b{display:block;color:#fff;font-size:15px}
+.earn .pick label{background:#ffffff0c;border-color:#ffffff2a;color:#fff}
+.earn .pick small{color:#b8bbd4}
+.earn .count{color:#b8bbd4}.earn .count.met{color:#7fe0a6}
+.earn .tip{background:#ff7a1a22;color:#fff}.earn .tip b{color:var(--sun)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.rules div{border-top:3px solid var(--sun);background:#ffffff0c;border-radius:0 0 10px 10px;padding:12px 14px}
+.review{border:1px dashed #ffffff55;border-radius:12px;padding:16px 18px;margin-top:20px}
+@media (max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.steps5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.steps5,.rules{grid-template-columns:minmax(0,1fr)}.tl2 button{font-size:12px}}
 @media (max-width:900px){.dials{grid-template-columns:repeat(3,minmax(0,1fr))}.dials .read{grid-column:1/-1}.careers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.sec,.edit{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.dials{grid-template-columns:minmax(0,1fr)}.grid2,.pick,.parts,.careers{grid-template-columns:minmax(0,1fr)}.vf{aspect-ratio:4/3}.arc{grid-template-columns:repeat(2,minmax(0,1fr))}.sort .row{grid-template-columns:minmax(0,1fr)}}
@@ -342,10 +369,62 @@ footer a{color:var(--sun)}
  </div>
  <div class="quiz" id="qz"></div>
 </div></section>
+<!-- EARN IT -->
+<section class="band earn" id="earn"><div class="wrap">
+ <div class="req"><span class="num">✓</span><h2>Earn it</h2></div>
+ <p class="lede2">The last step. Put everything together into a slideshow of your best shots from a real event, show your work, and serve your church and community.</p>
+
+ <div class="show">
+  <div>
+   <div class="screen"><svg id="ss" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-label="Slideshow preview"></svg><div class="cap" id="ssCap"></div></div>
+   <div class="tl2" id="ssTl" role="group" aria-label="Slides"></div>
+   <div class="chips"><button class="go" id="ssPlay">Play preview</button><span class="small" style="color:#b8bbd4;align-self:center">A sample of the shots your 3 to 4 minute slideshow needs.</span></div>
+  </div>
+  <div>
+   <h3>Choose your event</h3>
+   <p class="small" style="color:#b8bbd4;margin-top:4px">Shoot it, then edit it into a 3 to 4 minute slideshow with music, a title and captions.</p>
+   <div class="evs" id="evs"></div>
+   <div class="tip"><b>Plan it first:</b> write a shot list before the event. Expect to take 150 or more photos to end up with about 50. Get all five kinds of shots, many times over.</div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:28px">After the event: edit in CapCut or Instagram Edits</h3>
+ <div class="steps5">
+  <div><b>1 · Choose</b>Cut down to your best 40 to 60 photos. No repeats, no blurry shots.</div>
+  <div><b>2 · Order</b>Beginning, middle, end. Open wide, close on “the end”.</div>
+  <div><b>3 · Music</b>One track from the app's library. Change photos on the beat.</div>
+  <div><b>4 · Words</b>A title and a few one-line captions: who, what or why.</div>
+  <div><b>5 · Polish</b>Match the colour, keep transitions simple, slow down for big moments.</div>
+ </div>
+ <div class="tip"><b>Export it wide (16:9)</b> so it can play on the church screen or at a Vanguard event. Bonus: make a short vertical cut for a phone.</div>
+
+ <div class="sec" style="margin-top:32px">
+  <div>
+   <h3>Everyone does these four</h3>
+   <div class="count" id="cCore"></div>
+   <div class="pick" id="core" style="grid-template-columns:minmax(0,1fr)"></div>
+  </div>
+  <div>
+   <h3>Then pick any three challenges</h3>
+   <div class="count" id="cCh"></div>
+   <div class="pick" id="chal"></div>
+  </div>
+ </div>
+
+ <div class="rules">
+  <div><h3>Ask first</h3><p>Ask before you photograph someone. Get a leader's okay before anything is posted.</p></div>
+  <div><h3>Keep it true</h3><p>Fix the light and crop it. Never add or remove things to change what happened. That includes AI.</p></div>
+ </div>
+
+ <div class="review">
+  <h3>Final review</h3>
+  <p>When everything above is done, meet once with your troop guide or leader. Show your best 10 photos and your slideshow. You get one standout (what's working) and one fix (what to try next), then they sign you off and log it in TroopTrack.</p>
+ </div>
+</div></section>
 </main>
 
 <footer class="band"><div class="wrap">
- <p>An unofficial study companion, based on the Photography merit badge <a href="https://www.scouting.org/skills/merit-badges/digital-resource-guides/photography/">digital resource guide</a>. Requirements are summarised here; always check the official wording and your work with your merit badge counselor.</p>
+ <p>An unofficial study companion, based on the Photography merit badge <a href="https://www.scouting.org/skills/merit-badges/digital-resource-guides/photography/">digital resource guide</a>. The Earn it section comes from the Montana Vanguards Photography Elective. Requirements are summarised here; always check the official wording and your work with your merit badge counselor.</p>
  <p>Your checkmarks and shot list are saved only in this browser.</p>
 </div></footer>
 
@@ -363,7 +442,7 @@ const press=(group,btn)=>{group.forEach(b=>b.setAttribute('aria-pressed',b===btn
 const names=['Quality photos','Camera parts','Techniques','Subjects','Editing','Photo story','Careers'];
 function drawNav(){
  const n=Object.values(S.done).filter(Boolean).length;
- $('#nav').innerHTML=names.map((t,i)=>`<a href="#req${i+1}" class="${S.done[i+1]?'done':''}">${S.done[i+1]?'✓':i+1} ${t}</a>`).join('')+`<a href="#quiz">Quiz</a><span class="prog">${n} of 7 done</span>`;
+ $('#nav').innerHTML=names.map((t,i)=>`<a href="#req${i+1}" class="${S.done[i+1]?'done':''}">${S.done[i+1]?'✓':i+1} ${t}</a>`).join('')+`<a href="#quiz">Quiz</a><a href="#earn">Earn it</a><span class="prog">${n} of 7 done</span>`;
  $$('.done-btn').forEach(b=>{const r=b.dataset.req,d=!!S.done[r];b.setAttribute('aria-pressed',d);b.textContent=d?`Requirement ${r} done ✓`:`Mark requirement ${r} done`});
 }
 $$('.done-btn').forEach(b=>b.addEventListener('click',()=>{S.done[b.dataset.req]=!S.done[b.dataset.req];save();drawNav()}));
@@ -651,6 +730,51 @@ function drawQuiz(){
 $('#qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||S.quiz['q'+b.dataset.q]!=null)return;S.quiz['q'+b.dataset.q]=+b.dataset.o;save();drawQuiz()});
 $('#quizReset').addEventListener('click',()=>{Q.forEach((_,i)=>delete S.quiz['q'+i]);save();drawQuiz()});
 drawQuiz();
+/* ---------- EARN IT ---------- */
+{
+S.earn=Object.assign({ev:0,core:[],ch:[]},S.earn||{});
+const EV=[
+ {n:'Vanguard Court of Honor video',d:'Awards, families and the moments that mark a year.',title:'Court of Honor',sub:'Spring 2026',sky:['#2b3560','#4b5a8f'],floor:'#6b4a2e',prop:'#d9a441',
+  caps:['Court of Honor · Spring 2026','The hall fills up before the ceremony','Caleb steps up for his award','A new rank pin, fastened by Dad','His mom could not stop smiling','The whole troop, one last photo']},
+ {n:'Church event recap',d:'A picnic, VBS or work day, told start to finish.',title:'Church Picnic',sub:'June 2026',sky:['#7cc4f2','#cfeaff'],floor:'#4f8a43',prop:'#c0392b',
+  caps:['Church Picnic · June 2026','Tables go up under the oaks','Mr. Hayes runs the grill','Burgers, served one plate at a time','Laughs during the sack race','Folding chairs at sunset']},
+ {n:'Community event documentation',d:'A cleanup, parade or service day in your town.',title:'Main Street Cleanup',sub:'Service day',sky:['#9fd0e8','#e6f4fa'],floor:'#8a8f98',prop:'#2b8a3e',
+  caps:['Main Street Cleanup · Service day','Volunteers gather at the park','Ella takes the north block','Gloves, grabbers, one bag at a time','A high five for the full bag','Forty bags, one clean street']}
+];
+const KINDS=['Title','Wide','Person','Close-up','Reaction','The end'];
+let slide=0,timer=null;
+const fig=(x,y,s,shirt)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-58" width="28" height="46" rx="11" fill="${shirt}"/><rect x="-11" y="-14" width="9" height="30" fill="#23314f"/><rect x="2" y="-14" width="9" height="30" fill="#23314f"/><circle cx="0" cy="-74" r="15" fill="#f0a77a"/></g>`;
+function frame(e,k){
+ const bg=`<defs><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.sky[0]}"/><stop offset="1" stop-color="${e.sky[1]}"/></linearGradient></defs><rect width="640" height="360" fill="url(#esky)"/>`;
+ if(k===0)return `<rect width="640" height="360" fill="#0b0f1e"/><text x="320" y="170" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="48" fill="#fff">${e.title}</text><text x="320" y="210" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="20" fill="#ff7a1a">${e.sub}</text>`;
+ if(k===1)return bg+`<rect y="250" width="640" height="110" fill="${e.floor}"/>`+(e.title==='Court of Honor'?`<rect x="180" y="150" width="280" height="100" fill="#4a3424"/><rect x="200" y="90" width="6" height="160" fill="#ccc"/><rect x="206" y="92" width="60" height="38" fill="#b22234"/><rect x="430" y="90" width="6" height="160" fill="#ccc"/>`:e.title==='Church Picnic'?`<circle cx="140" cy="120" r="70" fill="#2d6a3a"/><rect x="134" y="150" width="12" height="100" fill="#4a3020"/><circle cx="520" cy="110" r="80" fill="#25592f"/><rect x="514" y="150" width="12" height="100" fill="#4a3020"/><rect x="230" y="230" width="180" height="10" fill="#c0392b"/>`:`<rect x="40" y="110" width="120" height="140" fill="#b5654a"/><rect x="170" y="80" width="110" height="170" fill="#d9a441"/><rect x="290" y="120" width="130" height="130" fill="#6b8fb5"/><rect x="430" y="95" width="160" height="155" fill="#a0523a"/>`)+[90,200,300,420,540].map((x,i)=>fig(x,300,.7,['#ff7a1a',e.prop,'#2b6fd6','#ff7a1a',e.prop][i])).join('');
+ if(k===2)return bg+`<rect y="270" width="640" height="90" fill="${e.floor}"/>`+fig(320,330,2.3,e.prop)+`<rect x="360" y="170" width="70" height="14" rx="6" fill="${e.title==='Court of Honor'?'#d9a441':e.title==='Church Picnic'?'#555':'#2b8a3e'}"/>`;
+ if(k===3)return `<rect width="640" height="360" fill="${e.floor}"/><path d="M80 360 C120 250 200 220 270 240 L300 260 L230 300 L200 360Z" fill="#f0a77a"/><path d="M560 360 C520 250 440 220 370 240 L340 260 L410 300 L440 360Z" fill="#e39a6b"/><circle cx="320" cy="240" r="46" fill="${e.title==='Court of Honor'?'#d9a441':e.title==='Church Picnic'?'#fff':'#2b8a3e'}"/>${e.title==='Church Picnic'?'<ellipse cx="320" cy="232" rx="30" ry="12" fill="#8b4a2b"/>':e.title==='Court of Honor'?'<path d="M320 214 L330 236 L354 238 L336 254 L342 278 L320 266 L298 278 L304 254 L286 238 L310 236Z" fill="#fff4c4"/>':'<rect x="296" y="220" width="48" height="40" rx="6" fill="#1e6b30"/>'}`;
+ if(k===4)return bg+`<circle cx="320" cy="200" r="120" fill="#f0a77a"/><path d="M210 150 Q320 40 430 150 Q380 90 320 92 Q260 90 210 150Z" fill="#3a2414"/><circle cx="275" cy="185" r="10" fill="#222"/><circle cx="365" cy="185" r="10" fill="#222"/><path d="M262 230 Q320 290 378 230 Q320 262 262 230Z" fill="#7a2a1a"/>`;
+ return bg.replace(e.sky[1],'#ffb070')+`<circle cx="520" cy="230" r="40" fill="#fff0c0"/><rect y="260" width="640" height="100" fill="${e.floor}"/>`+[150,220,290,360,430,500].map((x,i)=>fig(x,320,1,i%2?e.prop:'#ff7a1a')).join('');
+}
+function drawSS(){
+ const e=EV[S.earn.ev];
+ $('#ss').innerHTML=frame(e,slide);$('#ssCap').textContent=slide?e.caps[slide]:'';
+ $('#ssTl').innerHTML=KINDS.map((k,i)=>`<button data-sl="${i}" aria-pressed="${i===slide}">${k}</button>`).join('');
+ $('#evs').innerHTML=EV.map((v,i)=>`<button data-ev="${i}" aria-pressed="${i===S.earn.ev}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
+}
+const stop=()=>{clearInterval(timer);timer=null;$('#ssPlay').textContent='Play preview'};
+$('#ssTl').addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;stop();slide=+b.dataset.sl;drawSS()});
+$('#evs').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;S.earn.ev=+b.dataset.ev;save();slide=0;drawSS()});
+$('#ssPlay').addEventListener('click',()=>{if(timer){stop();return}$('#ssPlay').textContent='Pause';timer=setInterval(()=>{slide=(slide+1)%KINDS.length;drawSS()},1800)});
+const CORE=[['See it','Show five of the composition rules with your own photos. Tell what each one does.'],['Light it','Show the three light moves on your phone or camera: exposure, blurry background, steady or burst. One photo for each.'],['Tell it','Shoot your event and edit a 3 to 4 minute slideshow with music, a title and captions in CapCut or Instagram Edits.'],['Show it','Pick your best 10 photos and bring them on your phone or camera to your final review. Tell your leader why each one works.']];
+const CH=[['Patrol portraits','Use a timer and photograph your whole patrol in uniform, you included.'],['Flag ceremony','Photograph the opening flag ceremony at a Vanguard meeting.'],['Teach a skill','Use photos to show a new boy how to tie a knot or fold the flag.'],['Campout story','Cover a Vanguard campout or service project from start to finish.'],['Court of Honor','Help edit the Court of Honor slideshow with a leader.'],['Men who serve','Photograph the men who serve at church: greeters, setup crew, cooks. Show their hands at work.'],['Second event','Cover another church picnic, VBS or work day and share your best 20 photos with the church.'],['Help a ministry','Ask a ministry leader what photos they need for slides or the website, and deliver five.']];
+function drawEarn(){
+ $('#core').innerHTML=CORE.map((c,i)=>`<label><input type="checkbox" data-earn="core" data-i="${i}" ${S.earn.core.includes(i)?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
+ $('#chal').innerHTML=CH.map((c,i)=>`<label><input type="checkbox" data-earn="ch" data-i="${i}" ${S.earn.ch.includes(i)?'checked':''}><span><b>${c[0]}</b><small>${c[1]}</small></span></label>`).join('');
+ const a=S.earn.core.length,b=S.earn.ch.length;
+ $('#cCore').textContent=a===4?'All four done.':`${a} of 4 done`;$('#cCore').className='count'+(a===4?' met':'');
+ $('#cCh').textContent=b>=3?`${b} chosen. Ready for your final review once they're done.`:`Pick 3: ${b} chosen`;$('#cCh').className='count'+(b>=3?' met':'');
+}
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.earn;if(!k)return;const i=+t.dataset.i;S.earn[k]=t.checked?[...new Set([...S.earn[k],i])]:S.earn[k].filter(x=>x!==i);save();drawEarn()});
+drawSS();drawEarn();
+}
 drawNav();
 }
 </script>
